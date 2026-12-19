@@ -43,6 +43,22 @@ if [ "$probe" != "loadcells" ]; then
     echo "WARN: AFC was made and tested with load cells, please watch your printer"
 fi
 
+if [ "$1" = "-extruder" ]; then
+    echo "INFO: Setting up CFS extruder ..."
+    if [ -n "$cfs_y_max" ]; then
+        $CONFIG_HELPER --file $CONFIG_DIR/printer.cfg --replace-section-entry "stepper_y" "position_max" "$cfs_y_max" || exit $?
+    fi
+    cp $PATCHES/cfs_extruder.cfg $CONFIG_DIR/cfs_extruder.cfg || exit $?
+    $CONFIG_HELPER --file $CONFIG_DIR/cfs_extruder.cfg --overrides $PATCHES/cfs_extruder.cfg.${model} --quiet || exit $?
+    $CONFIG_HELPER --add-include "cfs_extruder.cfg" || exit $?
+    $CONFIG_HELPER --file $CONFIG_DIR/useful_macros.cfg --overrides $PATCHES/useful_macros.cfg.cfs_extruder --quiet || exit $?
+    sync
+
+    echo "INFO: Restarting Kalico ..."
+    sudo systemctl restart klipper
+    exit 0
+fi
+
 if [ ! -d $AFC_DIR/.git ]; then
     echo "INFO: Installing AFC ..."
     git clone --branch main https://github.com/AFCProject/AFC-Klipper-Add-On.git $AFC_DIR || exit $?

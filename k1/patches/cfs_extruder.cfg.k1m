@@ -1,0 +1,5 @@
+[gcode_macro CFS_CUT]
+variable_pin_x: 38
+variable_pin_y: 300
+variable_cut_move_dist: 7
+variable_safe_y: 291.5
