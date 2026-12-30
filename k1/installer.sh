@@ -1372,7 +1372,7 @@ function add_grumpyscreen_probe_macros() {
   [ -f /usr/data/grumpyscreen/macros.cfg ] && rm /usr/data/grumpyscreen/macros.cfg
 
   # remove all calibration macros from grumpyscreen.ini, we will add them back in the specific probe
-  $CONFIG_HELPER --file /usr/data/printer_data/config/grumpyscreen.ini --remove-macros "PROBE_CALIBRATE,CARTOGRAPHER_SCAN_CALIBRATE,CARTOGRAPHER_CALIBRATE METHOD=manual,_SET_KIN_MAX_Z,_CALIBRATE_HEAT_SOAK,BEACON_CALIBRATE,PROBE_EDDY_NG_SETUP,BTTEDDY_CALIBRATE_DRIVE_CURRENT,BTTEDDY_CURRENT_CALIBRATE,_GRUMPY_LOAD_CELL_CALIBRATE,LOAD_CELL_DIAGNOSTIC,LOAD_CELL_TEST_TAP" || exit $?
+  $CONFIG_HELPER --file /usr/data/printer_data/config/grumpyscreen.ini --remove-macros "PROBE_CALIBRATE,CARTOGRAPHER_SCAN_CALIBRATE,CARTOGRAPHER_CALIBRATE METHOD=manual,_SET_KIN_MAX_Z,_CALIBRATE_HEAT_SOAK,BEACON_CALIBRATE,PROBE_EDDY_NG_SETUP,BTTEDDY_CALIBRATE_DRIVE_CURRENT,BTTEDDY_CURRENT_CALIBRATE,_GRUMPY_LOAD_CELL_CALIBRATE,LOAD_CELL_DIAGNOSTIC,LOAD_CELL_TEST_TAP,_GRUMPY_SCREWS_TILT" || exit $?
 
   if [ "$1" = "bltouch" ] || [ "$1" = "microprobe" ] || [ "$1" = "klicky" ]; then
     add_grumpyscreen_probe_macro "PROBE_CALIBRATE" "Probe Calibrate" "home_z"
@@ -1398,6 +1398,8 @@ function add_grumpyscreen_probe_macros() {
     add_grumpyscreen_probe_macro "LOAD_CELL_DIAGNOSTIC" "Load Cell Diagnostic" "info"
     add_grumpyscreen_probe_macro "LOAD_CELL_TEST_TAP" "Load Cell Test Tap" "home_z"
   fi
+
+  add_grumpyscreen_probe_macro "_GRUMPY_SCREWS_TILT" "Screws Tilt" "home_z"
 
   # means grumpyscreen needs to be restarted
   return 1
